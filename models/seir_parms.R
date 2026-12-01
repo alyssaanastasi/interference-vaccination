@@ -10,6 +10,7 @@ pop <- 12549689 # Census Data for Illinois
 
 no_vacc_names_var <- c("SS", 
                        "ES", "IS", "RS", "RE", "RI", 
+                       "EE", "EI", "IE", "II",
                        "SE", "SI", "SR", "ER", "IR",
                        "RR")
 

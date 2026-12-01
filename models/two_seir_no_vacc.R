@@ -41,18 +41,26 @@ seir_no_vacc <- function(t, y, pars) {
   dSS <- -(lambda_A * SS) - (lambda_B * SS)
   
   ## Pathogen A -> Pathogen B
-  dES <- (lambda_A * SS) - (epsilon_A * ES)
-  dIS <- (epsilon_A * ES) - (gamma_A * IS)
+  dES <- (lambda_A * SS) - (epsilon_A * ES) - (lambda_AB * ES)
+  dIS <- (epsilon_A * ES) - (gamma_A * IS) - (lambda_AB * IS)
   dRS <- (gamma_A * IS) - (lambda_AB * RS)
-  dRE <- (lambda_AB * RS) - (epsilon_B * RE)
-  dRI <-  (epsilon_B * RE) - (gamma_B * RI)
+  dRE <- (lambda_AB * RS) - (epsilon_B * RE) + (gamma_A * IE)
+  dRI <-  (epsilon_B * RE) - (gamma_B * RI) + (gamma_A * II)
+  
+  ## Dual infection
+  dEE <- (lambda_AB * ES) + (lambda_BA * SE) - ((epsilon_A + epsilon_B) * EE) 
+  
+  dEI <- (lambda_BA * SI) + (epsilon_B * EE) - ((epsilon_A + gamma_B) * EI)
+  dIE <- (lambda_AB * IS) + (epsilon_A * EE) - ((epsilon_B + gamma_A) * IE)
+  
+  dII <- (epsilon_A * EI) + (epsilon_B * IE) - ((gamma_A + gamma_B) * II)
   
   ## Pathogen B -> Pathogen A
-  dSE <- (lambda_B * SS) - (epsilon_B * SE)
-  dSI <- (epsilon_B * SE) - (gamma_B * SI)
+  dSE <- (lambda_B * SS) - (epsilon_B * SE) - (lambda_BA * SE)
+  dSI <- (epsilon_B * SE) - (gamma_B * SI) - (lambda_BA * SI)
   dSR <- (gamma_B * SI) - (lambda_BA * SR)
-  dER <- (lambda_BA * SR) - (epsilon_A * ER)
-  dIR <-  (epsilon_A * ER) - (gamma_A * IR)
+  dER <- (lambda_BA * SR) - (epsilon_A * ER) + (gamma_B * EI)
+  dIR <-  (epsilon_A * ER) - (gamma_A * IR) + (gamma_B *II)
   
   ### Recovered from both
   dRR <- (gamma_A * IR) + (gamma_B * RI)
@@ -61,6 +69,7 @@ seir_no_vacc <- function(t, y, pars) {
     dSS, 
     
     dES, dIS, dRS, dRE, dRI, 
+    dEE, dEI, dIE, dII,
     dSE, dSI, dSR, dER, dIR,
     
     dRR))

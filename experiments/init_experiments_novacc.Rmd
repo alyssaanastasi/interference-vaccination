@@ -41,7 +41,7 @@ df_long <- pivot_longer(df, cols = c(A, B),
 ggplot(df_long, aes(x = time, y = count, color = compartment)) +
   geom_line(linewidth = 1) +
   labs(x = "Time (days)", y = "Number of people", color = "Compartment") +
-  theme_minimal()
+  theme_minimal() + ggtitle("Model without Vaccination (Dummy parameters)")
 
 ```
 
@@ -69,6 +69,6 @@ df_long <- pivot_longer(df, cols = c(A, B),
 ggplot(df_long, aes(x = time, y = count, color = compartment)) +
   geom_line(linewidth = 1) +
   labs(x = "Time (days)", y = "Number of people", color = "Compartment") +
-  theme_minimal()
+  theme_minimal() + ggtitle("Model with Vaccination (dummy parameters)")
 
 ```
