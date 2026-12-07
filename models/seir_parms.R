@@ -1,4 +1,6 @@
 # SEIR Parameters 
+library(dplyr)
+library(mgcv)
 
 ### General Parameters ###
 
@@ -16,23 +18,38 @@ no_vacc_names_var <- c("SS",
 
 no_vacc_init <- rep(0,length(no_vacc_names_var))
 names(no_vacc_init) <- no_vacc_names_var
-no_vacc_init["SS"] <- pop - 2
-no_vacc_init["IS"] <- 1
-no_vacc_init["SI"] <- 1
+no_vacc_init["SS"] <- pop - 600
+no_vacc_init["IS"] <- 300
+no_vacc_init["SI"] <- 300
 
 
 ## Parameters are sourced from Literature 
 
+# Seasonality Matrices
+cov_seas_mat <- seas_matrix(0.63, 0.05, 0.05, 0.45, 0.05, 0.05)
+cov_seas_fn <- function(t){
+  matrix <- cov_seas_mat %>%
+    filter(day == floor(t) %% 365)
+  mu <- matrix$Value[1]
+  return(mu)
+}
+flu_seas_mat <- seas_matrix(0.36, 0.01, 0.01, 0.01, 0.01, 0.22)
+flu_seas_fn <- function(t){
+  matrix <- flu_seas_mat %>%
+    filter(day == floor(t) %% 365)
+  mu <- matrix$Value[1]
+  return(mu)
+}
 
 # Pathogen A ~ COVID, Pathogen B ~ Flu
-cov_flu_parms <- c(beta_A=0.63, epsilon_A = 1/3, gamma_A = 1/5, 
-                   beta_B=0.36, epsilon_B = 1/3, gamma_B = 1/7, 
-                   beta_AB=0.5, beta_BA=0.5)
+cov_flu_parms <- c(beta_A=cov_seas_fn, epsilon_A = 1/3, gamma_A = 1/5, 
+                   beta_B=flu_seas_fn, epsilon_B = 1/3, gamma_B = 1/7, 
+                   theta_AB=0.5, theta_BA=0.5)
 
 # Pathogen A ~ COVID, Pathogen B ~ RSV
 cov_rsv_parms <- c(beta_A=0.63, epsilon_A = 1/3, gamma_A = 1/5, 
                    beta_B=0.31, epsilon_B = 1/5, gamma_B = 1/8, 
-                   beta_AB=0.5, beta_BA=0.5)
+                   theta_AB=0.5, theta_BA=0.5)
 
 # Pathogen A ~ Flu, Pathogen B ~ RSV
 flu_rsv_parms <- c(beta_A=0.36, epsilon_A = 1/3, gamma_A = 1/7, 

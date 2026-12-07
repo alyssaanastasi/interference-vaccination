@@ -12,11 +12,11 @@ Authors: Alyssa Anastasi, Ria Cheruki, Chloe Yang, Soren Larsen, Ayesha Mahmud, 
 
 ### Two-Pathogen Model Structure
 
-![No Vaccination Figure](figs/seir_grid_no_coinfection_no_vaccination.png)
+![No Vaccination Figure](figs/seir_grid_no_vaccination.png)
 
 ### Two-Pathogen Model Structure with Vaccination
 
-![Vaccination Figure](figs/seir_grid_no_coinfection_vaccination_route.png)
+![Vaccination Figure](figs/seir_grid_coinfection_vaccination_route.png)
 
 
 ## Reproducing R environment using renv

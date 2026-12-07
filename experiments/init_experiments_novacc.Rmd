@@ -44,7 +44,24 @@ ggplot(df_long, aes(x = time, y = count, color = compartment)) +
   theme_minimal() + ggtitle("Model without Vaccination (Dummy parameters)")
 
 ```
+## See difference with adding dual infection
 
+```{R}
+df <- as.data.frame(out_no_vacc)
+
+# Combine A and B
+df$A <- df$IS + df$IR
+df$B <- df$SI + df$RI
+
+df_long <- pivot_longer(df, cols = c(A, B),
+                        names_to = "compartment", values_to = "count")
+
+ggplot(df_long, aes(x = time, y = count, color = compartment)) +
+  geom_line(linewidth = 1) +
+  labs(x = "Time (days)", y = "Number of people", color = "Compartment") +
+  theme_minimal() + ggtitle("Model without Vaccination (Dummy parameters)")
+
+```
 
 ## With Vaccination
 ```{R}

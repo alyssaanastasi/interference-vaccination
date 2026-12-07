@@ -25,8 +25,8 @@ seir_no_vacc <- function(t, y, pars) {
   # if not, use beta term
   beta_A <- if (is.function(beta_A)) beta_A(t) else beta_A
   beta_B <- if (is.function(beta_B)) beta_B(t) else beta_B
-  beta_AB <- if (is.function(beta_AB)) beta_AB(t) else beta_AB # Infected with A and then B
-  beta_BA <- if (is.function(beta_BA)) beta_BA(t) else beta_BA # Infected with B and then A
+  beta_AB <- theta_AB * beta_B # Infected with A and then B
+  beta_BA <- theta_BA * beta_A # Infected with B and then A
   
   # Force of infection (single homogeneous population, so no contact matrix because it gets absorbed via beta anyways)
   lambda_A <- beta_A * sumI_A / pop
