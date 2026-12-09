@@ -22,44 +22,63 @@ source("../models/seir_parms.R")
 ```{R}
 
 # Use ode function from deSolve package
-out_no_vacc <- ode(y = no_vacc_init, times = times, func = seir_no_vacc, parms = cov_flu_parms)
+out_no_vacc_no_interference <- ode(y = no_vacc_init, times = times, func = seir_no_vacc, parms = cov_flu_parms_no_interference)
+out_no_vacc_neg_interference <- ode(y = no_vacc_init, times = times, func = seir_no_vacc, parms = cov_flu_parms_negative_interference)
+out_no_vacc_pos_interference <- ode(y = no_vacc_init, times = times, func = seir_no_vacc, parms = cov_flu_parms_positive_interference)
 
-plot(out_no_vacc)
+plot(out_no_vacc_no_interference)
+plot(out_no_vacc_pos_interference)
+plot(out_no_vacc_neg_interference)
 ```
 
 
 ```{R}
-df <- as.data.frame(out_no_vacc)
+df_no_interference <- as.data.frame(out_no_vacc_no_interference)
 
 # Combine A and B
-df$A <- df$IS + df$IR
-df$B <- df$SI + df$RI
+df_no_interference$A <- df_no_interference$IS + df_no_interference$IR + df_no_interference$IE + df_no_interference$II
+df_no_interference$B <- df_no_interference$SI + df_no_interference$RI + df_no_interference$EI + df_no_interference$II
 
-df_long <- pivot_longer(df, cols = c(A, B),
+df_no_interference <- pivot_longer(df_no_interference, cols = c(A, B),
                         names_to = "compartment", values_to = "count")
 
-ggplot(df_long, aes(x = time, y = count, color = compartment)) +
+ggplot(df_no_interference, aes(x = time, y = count, color = compartment)) +
   geom_line(linewidth = 1) +
   labs(x = "Time (days)", y = "Number of people", color = "Compartment") +
-  theme_minimal() + ggtitle("Model without Vaccination (Dummy parameters)")
+  theme_minimal() + ggtitle("Model without Vaccination with No Interference")
 
 ```
-## See difference with adding dual infection
-
 ```{R}
-df <- as.data.frame(out_no_vacc)
+df_pos_interference <- as.data.frame(out_no_vacc_pos_interference)
 
 # Combine A and B
-df$A <- df$IS + df$IR
-df$B <- df$SI + df$RI
+df_pos_interference$A <- df_pos_interference$IS + df_pos_interference$IR + df_pos_interference$IE + df_pos_interference$II
+df_pos_interference$B <- df_pos_interference$SI + df_pos_interference$RI + df_pos_interference$EI + df_pos_interference$II
 
-df_long <- pivot_longer(df, cols = c(A, B),
+df_pos_interference <- pivot_longer(df_pos_interference, cols = c(A, B),
                         names_to = "compartment", values_to = "count")
 
-ggplot(df_long, aes(x = time, y = count, color = compartment)) +
+ggplot(df_pos_interference, aes(x = time, y = count, color = compartment)) +
   geom_line(linewidth = 1) +
   labs(x = "Time (days)", y = "Number of people", color = "Compartment") +
-  theme_minimal() + ggtitle("Model without Vaccination (Dummy parameters)")
+  theme_minimal() + ggtitle("Model without Vaccination with Positive Interference")
+
+```
+```{R}
+df_neg_interference <- as.data.frame(out_no_vacc_neg_interference)
+
+# Combine A and B
+df_neg_interference$A <- df_neg_interference$IS + df_neg_interference$IR + df_neg_interference$IE + df_neg_interference$II
+df_neg_interference$B <- df_neg_interference$SI + df_neg_interference$RI + df_neg_interference$EI + df_neg_interference$II
+
+df_neg_interference <- pivot_longer(df_neg_interference, cols = c(A, B),
+                        names_to = "compartment", values_to = "count")
+
+ggplot(df_neg_interference, aes(x = time, y = count, color = compartment)) +
+  geom_line(linewidth = 1) +
+  labs(x = "Time (days)", y = "Number of people", color = "Compartment") +
+  theme_minimal() + ggtitle("Model without Vaccination with Negative Interference")
+
 
 ```
 

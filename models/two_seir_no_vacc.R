@@ -25,14 +25,12 @@ seir_no_vacc <- function(t, y, pars) {
   # if not, use beta term
   beta_A <- if (is.function(beta_A)) beta_A(t) else beta_A
   beta_B <- if (is.function(beta_B)) beta_B(t) else beta_B
-  beta_AB <- theta_AB * beta_B # Infected with A and then B
-  beta_BA <- theta_BA * beta_A # Infected with B and then A
   
   # Force of infection (single homogeneous population, so no contact matrix because it gets absorbed via beta anyways)
   lambda_A <- beta_A * sumI_A / pop
   lambda_B <- beta_B * sumI_B / pop
-  lambda_AB <- beta_AB * sumI_B / pop
-  lambda_BA <- beta_BA * sumI_A / pop
+  lambda_AB <- theta_AB * lambda_B
+  lambda_BA <- theta_BA * lambda_A
   
   
   # Gradient calculations
@@ -41,23 +39,23 @@ seir_no_vacc <- function(t, y, pars) {
   dSS <- -(lambda_A * SS) - (lambda_B * SS)
   
   ## Pathogen A -> Pathogen B
-  dES <- (lambda_A * SS) - (epsilon_A * ES) - (lambda_AB * ES)
-  dIS <- (epsilon_A * ES) - (gamma_A * IS) - (lambda_AB * IS)
+  dES <- (lambda_A * SS) - (epsilon_A * ES) - (lambda_B * ES)
+  dIS <- (epsilon_A * ES) - (gamma_A * IS) - (lambda_B * IS)
   dRS <- (gamma_A * IS) - (lambda_AB * RS)
   dRE <- (lambda_AB * RS) - (epsilon_B * RE) + (gamma_A * IE)
   dRI <-  (epsilon_B * RE) - (gamma_B * RI) + (gamma_A * II)
   
   ## Dual infection
-  dEE <- (lambda_AB * ES) + (lambda_BA * SE) - ((epsilon_A + epsilon_B) * EE) 
+  dEE <- (lambda_B * ES) + (lambda_B * SE) - ((epsilon_A + epsilon_B) * EE) 
   
-  dEI <- (lambda_BA * SI) + (epsilon_B * EE) - ((epsilon_A + gamma_B) * EI)
-  dIE <- (lambda_AB * IS) + (epsilon_A * EE) - ((epsilon_B + gamma_A) * IE)
+  dEI <- (lambda_A * SI) + (epsilon_B * EE) - ((epsilon_A + gamma_B) * EI)
+  dIE <- (lambda_B * IS) + (epsilon_A * EE) - ((epsilon_B + gamma_A) * IE)
   
   dII <- (epsilon_A * EI) + (epsilon_B * IE) - ((gamma_A + gamma_B) * II)
   
   ## Pathogen B -> Pathogen A
-  dSE <- (lambda_B * SS) - (epsilon_B * SE) - (lambda_BA * SE)
-  dSI <- (epsilon_B * SE) - (gamma_B * SI) - (lambda_BA * SI)
+  dSE <- (lambda_B * SS) - (epsilon_B * SE) - (lambda_A * SE)
+  dSI <- (epsilon_B * SE) - (gamma_B * SI) - (lambda_A * SI)
   dSR <- (gamma_B * SI) - (lambda_BA * SR)
   dER <- (lambda_BA * SR) - (epsilon_A * ER) + (gamma_B * EI)
   dIR <-  (epsilon_A * ER) - (gamma_A * IR) + (gamma_B *II)

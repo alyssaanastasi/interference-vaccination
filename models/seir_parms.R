@@ -42,9 +42,17 @@ flu_seas_fn <- function(t){
 }
 
 # Pathogen A ~ COVID, Pathogen B ~ Flu
-cov_flu_parms <- c(beta_A=cov_seas_fn, epsilon_A = 1/3, gamma_A = 1/5, 
-                   beta_B=flu_seas_fn, epsilon_B = 1/3, gamma_B = 1/7, 
-                   theta_AB=0.5, theta_BA=0.5)
+cov_flu_parms_no_interference <- c(beta_A=0.63, epsilon_A = 1/3, gamma_A = 1/5, 
+                                   beta_B=0.36, epsilon_B = 1/3, gamma_B = 1/7, 
+                                   theta_AB=1, theta_BA=1)
+
+cov_flu_parms_negative_interference <- c(beta_A=0.63, epsilon_A = 1/3, gamma_A = 1/5, 
+                                         beta_B=0.36, epsilon_B = 1/3, gamma_B = 1/7, 
+                                         theta_AB=0.5, theta_BA=0.5)
+
+cov_flu_parms_positive_interference <- c(beta_A=0.63, epsilon_A = 1/3, gamma_A = 1/5, 
+                                         beta_B=0.36, epsilon_B = 1/3, gamma_B = 1/7, 
+                                         theta_AB=1.5, theta_BA=1.5)
 
 # Pathogen A ~ COVID, Pathogen B ~ RSV
 cov_rsv_parms <- c(beta_A=0.63, epsilon_A = 1/3, gamma_A = 1/5, 
