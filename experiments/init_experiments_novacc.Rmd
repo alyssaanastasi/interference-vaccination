@@ -59,9 +59,9 @@ plot(out_vacc)
 ```{R}
 df <- as.data.frame(out_vacc)
 
-# Combine A and B
-df$A <- df$IS + df$IR + df$IV
-df$B <- df$SI + df$RI + df$VI
+# Total infectious individuals for each pathogen
+df$A <- df$IS + df$IE + df$II + df$IR + df$IV
+df$B <- df$SI + df$EI + df$II + df$RI + df$VI
 
 df_long <- pivot_longer(df, cols = c(A, B),
                         names_to = "compartment", values_to = "count")
